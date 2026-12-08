@@ -455,10 +455,14 @@ textarea { min-height: 91px; resize: vertical; }
 .route-stop .tick { color: var(--mint); font-size: .88rem; }
 
 .workspace { min-width: 0; padding: clamp(17px, 3.7vw, 38px); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.workspace h2 { font: 550 clamp(1.75rem, 4vw, 3rem)/1.15 var(--display); margin: 0 0 11px; }
+.workspace h2 { font: 550 clamp(1.75rem, 4vw, 3rem)/1.15 var(--display); margin: 0 0 11px; text-wrap: balance; }
+.workspace h2[data-title-len="medium"] { font-size: clamp(1.42rem, 2.8vw, 2.05rem); line-height: 1.26; }
+.workspace h2[data-title-len="long"] { font-size: clamp(1.26rem, 2.3vw, 1.72rem); line-height: 1.3; }
+.workspace h2[data-title-len="xlong"] { font-size: clamp(1.16rem, 1.95vw, 1.48rem); line-height: 1.34; }
 .workspace > .caption { margin-bottom: 5px; }
 .stage-lead { color: var(--muted); max-width: 54em; }
 .opening-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(15px, 3vw, 34px); }
+.opening-layout.opening-layout-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: clamp(16px, 2.6vw, 28px); }
 .opening-copy h1 { font: 560 clamp(2.1rem, 4.1vw, 3.35rem)/1.12 var(--display); letter-spacing: -.025em; color: var(--text); margin: 7px 0 13px; text-wrap: balance; }
 .opening-film { min-width: 0; }
 .film-screen { position: relative; background: #151816; border: 1px solid var(--brass-line); border-radius: 10px; overflow: hidden; }
@@ -630,7 +634,7 @@ body > footer { min-height: 59px; color: var(--muted); font-size: .85rem; displa
   }
   .game-intro-copy { width: min(100%, 580px); padding: 6px 24px 38px; margin: -13px auto 0; }
   .game-intro-copy h1 { margin-bottom: 8px; font-size: clamp(2.65rem, 11.4vw, 4.9rem); }
-  .opening-layout { grid-template-columns: minmax(0,1fr); }
+  .opening-layout, .opening-layout.opening-layout-wide { grid-template-columns: minmax(0,1fr); }
   .opening-copy h1 br { display: none; }
 }
 @media (max-width: 560px) {
@@ -674,7 +678,12 @@ body > footer { min-height: 59px; color: var(--muted); font-size: .85rem; displa
 .journey-briefing .caption,
 [data-journey]:not([data-journey=""]) .chapter-position { color: var(--journey-tint); }
 .journey-briefing h1 { font-size: clamp(2rem, 5vw, 3.85rem); line-height: 1.25; max-width: 18ch; }
+.journey-briefing h1[data-title-len="medium"] { font-size: clamp(1.55rem, 3.1vw, 2.3rem); line-height: 1.28; max-width: none; }
+.journey-briefing h1[data-title-len="long"] { font-size: clamp(1.32rem, 2.35vw, 1.82rem); line-height: 1.32; max-width: none; letter-spacing: -.01em; }
+.journey-briefing h1[data-title-len="xlong"] { font-size: clamp(1.18rem, 1.95vw, 1.52rem); line-height: 1.36; max-width: none; letter-spacing: 0; }
 .journey-briefing .stage-lead { margin-block: 18px 14px; }
+.journey-briefing:has(.opening-layout-wide) { padding: clamp(18px, 3.4vw, 36px); }
+.journey-briefing:has(.opening-layout-wide) .stage-lead { margin-block: 12px 10px; font-size: .96rem; line-height: 1.65; }
 .journey-bridge {
   border-inline-start: 2px solid var(--journey-tint);
   padding-inline-start: 12px;

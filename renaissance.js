@@ -783,10 +783,19 @@
       button(step.nextLabel, "go", steps[index + 1].id, {className}) + "</div>";
   }
 
+  function titleLengthClass(text, cuts) {
+    const len = String(text || "").trim().length;
+    if (len >= cuts[2]) return "xlong";
+    if (len >= cuts[1]) return "long";
+    if (len >= cuts[0]) return "medium";
+    return "short";
+  }
+
   function journeyBriefing(journey) {
     const europeEvents = new Set(["luther", "galileo", "encyclopedie"]);
     const chapter = course.journeys.filter(part => europeEvents.has(part.event)).indexOf(journey) + 1;
-    const copy = '<p class="caption">' + escape(journey.scene) + '</p><h1>' +
+    const titleTier = titleLengthClass(journey.subtitle, [19, 31, 45]);
+    const copy = '<p class="caption">' + escape(journey.scene) + '</p><h1 data-title-len="' + titleTier + '">' +
       escape(journey.subtitle) + '</h1><p class="stage-lead">' + escape(journey.opening) +
       '</p>';
     const film = journey.film;
@@ -795,9 +804,10 @@
     const stillPanel = poster ? '<figure class="opening-film briefing-still"><img src="' +
       escape(mediaURL(poster[0])) + '" alt="' + escape(poster[2]) + '"><figcaption class="film-caption"><span>' +
       escape(poster[3]) + '</span><a href="' + escape(mediaURL(poster[1])) + '" target="_blank" rel="noopener">開場旁白文字稿</a></figcaption></figure>' : "";
-    const opening = film ? '<div class="opening-layout"><div class="opening-copy">' + copy + '</div>' +
+    const layoutClass = "opening-layout" + (titleTier === "long" || titleTier === "xlong" ? " opening-layout-wide" : "");
+    const opening = film ? '<div class="' + layoutClass + '"><div class="opening-copy">' + copy + '</div>' +
       openingFilm(journey.subtitle, ...film, journey.filmCaption || "情境重建 · 臺灣國語旁白 · 繁中字幕") + '</div>'
-      : poster ? '<div class="opening-layout"><div class="opening-copy">' + copy + '</div>' + stillPanel + '</div>' : copy;
+      : poster ? '<div class="' + layoutClass + '"><div class="opening-copy">' + copy + '</div>' + stillPanel + '</div>' : copy;
     page.innerHTML = '<section class="journey-briefing">' + opening +
       '<div class="journey-bridge"><p class="caption">' + escape(journey.kicker || journey.briefingLabel || ("近代歐洲的變革 · 第 " + chapter + " 關")) + '</p><h2>' +
       escape(journey.method) + '</h2><p>' + escape(journey.bridge) + '</p></div>' +
@@ -1110,7 +1120,8 @@
       escape(station.question) + "</p>" : "";
     const experiment = station.experiment ? '<section class="experiment" id="observation-panel">' +
       observationMarkup(station) + "</section>" : "";
-    page.innerHTML = '<p class="caption">' + escape(station.unit) + "</p><h2>" +
+    const stationTitleTier = titleLengthClass(station.title, [23, 37, 49]);
+    page.innerHTML = '<p class="caption">' + escape(station.unit) + '</p><h2 data-title-len="' + stationTitleTier + '">' +
       escape(station.title) + '</h2><p class="stage-lead">' + escape(station.lead) +
       '</p>' + question + film + investigation + '<section class="activity"><div class="activity-title"><h3>打開史料卡</h3><span class="note" id="cards-status">' +
       registered(station).length + "／" + station.clues.length + ' 已閱讀</span></div><div class="cards">' +
