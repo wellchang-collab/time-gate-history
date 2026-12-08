@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131617">
+  <meta name="description" content="從 1504 年的佛羅倫斯出發，用智慧手錶追查大衛像的去向。在時空跳躍中找史料、排事件、解開文藝復興的任務。">
+  <title>時空門｜大衛像，為何轉了彎？</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js?v=20261116-cinematic" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到任務</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-do="home" aria-label="時空門，返回出發基地">
+        <span class="brand-icon" aria-hidden="true"><i></i></span>
+        <span>時空門<span class="brand-course">文藝復興</span></span>
+      </button>
+      <nav aria-label="遊戲導覽">
+        <button type="button" class="nav-action" data-do="film">任務短片</button>
+        <button type="button" class="nav-action" data-do="journal">旅程紀錄</button>
+        <button type="button" class="nav-action" data-do="sources">史料與教學</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="game" tabindex="-1">
+    <div class="mission-grid">
+      <div class="mission-column">
+        <section class="mission" aria-labelledby="scene-title">
+          <div class="scene-hero" id="scene-hero" data-scene="gate">
+            <div class="scene-picture" aria-hidden="true">
+              <img id="florence-picture" alt="" width="1280" height="642" fetchpriority="high" referrerpolicy="no-referrer">
+              <div class="portal"><b></b><b></b><b></b><b></b></div>
+              <div class="scene-texture"></div>
+            </div>
+            <div class="hero-copy">
+              <p id="scene-coordinate" class="coordinate">1504 年的佛羅倫斯</p>
+              <h1 id="scene-title" tabindex="-1">大衛像，<br>為何轉了彎？</h1>
+              <p id="scene-lead">一座為大教堂製作的石像，正在被運往另一個地方。手錶偵測到一筆異動，等你穿過時光隧道，追上那支搬運隊。</p>
+              <div id="hero-actions" class="actions"></div>
+            </div>
+            <p class="image-note" id="hero-credit">佛羅倫斯木刻圖 · 1493 年刊行</p>
+          </div>
+          <div class="scene-body" id="scene-body">
+            <noscript>請開啟瀏覽器的 JavaScript，再進入時空門。</noscript>
+          </div>
+        </section>
+        <section class="travel-log" aria-labelledby="itinerary-label">
+          <div class="section-title">
+            <h2 id="itinerary-label">旅程足跡</h2>
+            <button type="button" class="text-button" data-do="journal">查看紀錄</button>
+          </div>
+          <ol id="visited" class="visited"></ol>
+        </section>
+      </div>
+
+      <aside class="watch" aria-labelledby="watch-title">
+        <div class="watch-shell">
+          <div class="watch-top">
+            <span class="watch-icon" aria-hidden="true"><i></i></span>
+            <div>
+              <p class="watch-caption">時空導航</p>
+              <h2 id="watch-title">智慧手錶</h2>
+            </div>
+          </div>
+          <p class="watch-message" id="watch-message" aria-live="polite">座標已收到。先到 1504 年的佛羅倫斯街道。</p>
+          <form id="travel-form">
+            <label for="travel-century">世紀</label>
+            <select id="travel-century" name="century">
+              <option value="15">15 世紀</option>
+              <option value="16" selected>16 世紀</option>
+              <option value="19" disabled>19 世紀（待解鎖）</option>
+            </select>
+            <label for="travel-place">地點與日期</label>
+            <select id="travel-place" name="place"></select>
+            <button id="travel-submit" type="submit" class="button primary">開啟時空門</button>
+          </form>
+          <div class="evidence-log">
+            <div class="section-title">
+              <h3>核心紀錄</h3>
+              <span id="clue-counter" aria-live="polite">0／3</span>
+            </div>
+            <ol id="clue-list"></ol>
+          </div>
+          <button type="button" id="return-button" class="button return-button" data-do="home" hidden>返回時空門</button>
+        </div>
+      </aside>
+    </div>
+    <p id="notice" class="sr-only" role="status"></p>
+  </main>
+
+  <footer>
+    <span>康軒 115 學年・九上歷史・文藝復興</span>
+    <button type="button" class="text-button" data-do="sources">作品與史料來源</button>
+  </footer>
+
+  <dialog id="overlay" class="overlay" aria-labelledby="overlay-title">
+    <div class="overlay-header">
+      <h2 id="overlay-title"></h2>
+      <button type="button" class="button small" data-do="close">關閉</button>
+    </div>
+    <div id="overlay-content" class="overlay-content"></div>
+  </dialog>
+
+  <div class="tunnel" id="tunnel" aria-hidden="true">
+    <div class="tunnel-orbit"></div>
+    <span id="tunnel-coordinate"></span>
+  </div>
+</body>
+</html>

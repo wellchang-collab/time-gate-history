@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161817">
+  <meta name="description" content="從均一校園穿過時光隧道。用手錶設定世紀與地區，探索七上到九下的歷史事件，解開史料任務。">
+  <title>開局就穿越｜時空旅行任務</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="renaissance.css?v=20261208-g7dall">
+  <link rel="stylesheet" href="casebook.css?v=20261208-g7dall">
+  <script src="history-data.js?v=20261208-g7dall" defer></script>
+  <script src="casebook.js?v=20261208-g7dall" defer></script>
+  <script src="cases-taiwan.js?v=20261208-g7dall" defer></script>
+  <script src="cases-east-asia.js?v=20261208-g7dall" defer></script>
+  <script src="cases-world.js?v=20261208-g7dall" defer></script>
+  <script src="case-routes.js?v=20261208-g7dall" defer></script>
+  <script src="case-play.js?v=20261124" defer></script>
+  <script src="renaissance-data.js?v=20261120-escape" defer></script>
+  <script src="europe-data.js?v=20261208-g7dfix" defer></script>
+  <script src="escape-room.js?v=20261124-europe" defer></script>
+  <script src="history.js?v=20261208-g7dall" defer></script>
+  <script src="renaissance.js?v=20261208-g7dall" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到學習內容</a>
+  <header class="site-header">
+    <div class="header-content">
+      <button type="button" class="brand" data-hub-action="home" aria-label="開局就穿越，回遊戲開場"><span class="portal-mark" aria-hidden="true"></span>開局就穿越</button>
+      <nav id="unit-navigation" aria-label="單元導覽" hidden>
+        <button type="button" data-hub-action="watch">← 返回時空座標</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="game-intro" id="game-intro" aria-labelledby="game-title" tabindex="-1" hidden>
+      <img class="game-intro-scene" src="assets/campus-time-portal.png" width="1672" height="941" loading="lazy" alt="均一校園的三角玻璃屋內，幽藍的時空隧道照亮玻璃與地面。">
+      <div class="game-intro-copy">
+        <h1 id="game-title">開局就穿越</h1>
+        <p class="game-intro-subtitle">時空旅行任務</p>
+        <p>均一校園藏著一個祕密。三角玻璃屋深處偶爾會亮起幽藍的光，通往另一個年代的隧道便悄悄打開。</p>
+        <p>拿出家豪老師交給你的通行憑證。用手錶選擇世紀與地區，找齊史料和時光碎片，再決定要返校，還是追查下一個事件。</p>
+        <button type="button" class="button gate-launch" data-hub-action="watch">啟動時空旅行手錶 <span aria-hidden="true">→</span></button>
+        <div class="intro-shortcuts" aria-label="旅行入口">
+          <button type="button" data-hub-action="atlas">按教材找關卡</button>
+          <button type="button" data-hub-action="journal">我的時空手記</button>
+        </div>
+        <div id="journey-followup" class="journey-followup" hidden></div>
+      </div>
+    </section>
+    <section class="history-hub" id="history-hub" aria-label="時空旅行" tabindex="-1">
+      <noscript>開啟 JavaScript 後，即可設定時空座標並選擇歷史事件。</noscript>
+    </section>
+    <template id="watch-template">
+      <h1 tabindex="-1">設定時空座標</h1>
+      <div class="watch-scene">
+        <div class="watch-composition">
+          <img src="assets/wristwatch.png" width="1672" height="941" alt="第一人稱視角下的左手腕，戴著藍光時空旅行手錶。">
+          <div class="watch-display">
+            <div class="watch-control">
+              <label for="watch-century">時間</label>
+              <select id="watch-century" aria-controls="tunnel-matches">
+                <option value="">選擇世紀</option>
+              </select>
+            </div>
+            <div class="watch-control">
+              <label for="watch-region">地區</label>
+              <select id="watch-region" aria-controls="tunnel-matches">
+                <option value="">選擇地區</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="tunnel-matches" id="tunnel-matches" aria-labelledby="tunnel-heading">
+        <h2 id="tunnel-heading">歷史事件隧道</h2>
+        <p class="tunnel-status" id="tunnel-status" role="status"></p>
+        <div class="tunnel-grid" id="tunnel-options"></div>
+      </section>
+    </template>
+    <div id="renaissance-view" hidden>
+      <div class="story" id="course">
+        <div class="story-bar">
+          <div class="coordinates" aria-label="智慧手錶">
+            <span class="watch-icon" aria-hidden="true"></span>
+            <div>
+              <p class="chapter-position" id="chapter-position"></p>
+              <p id="scene-coordinate"></p>
+            </div>
+          </div>
+          <details class="story-map" id="story-map">
+            <summary>時空地圖</summary>
+            <div class="map-panel">
+              <p class="map-progress" id="route-progress"></p>
+              <button type="button" class="link-button" id="resume-journey" data-action="continue" hidden>接續上次調查</button>
+              <nav id="route" class="route-list" aria-label="時空調查路線"></nav>
+              <details class="manual-jump">
+                <summary>設定世紀與地點</summary>
+                <form id="travel-form">
+                  <div class="field">
+                    <label for="century">世紀</label>
+                    <select id="century" name="century"></select>
+                  </div>
+                  <div class="field">
+                    <label for="time-place">地點</label>
+                    <select id="time-place" name="place"></select>
+                  </div>
+                  <button type="submit" class="button secondary">跳躍到此站</button>
+                </form>
+              </details>
+            </div>
+          </details>
+        </div>
+        <section id="escape-panel" class="escape-panel" aria-labelledby="escape-title" tabindex="-1" hidden>
+          <div class="escape-head">
+            <h2 id="escape-title">時光碎片</h2>
+            <p id="escape-status" role="status"></p>
+          </div>
+          <ol id="escape-fragments" class="escape-fragments"></ol>
+          <p id="escape-guide" class="note"></p>
+          <div id="escape-help" class="escape-help" hidden>
+            <p id="escape-message"></p>
+            <button type="button" id="escape-next" class="button secondary" data-action="escape-task">前往待完成的任務</button>
+          </div>
+        </section>
+        <section class="workspace" id="lesson" tabindex="-1" aria-label="學習任務">
+          <noscript>開啟 JavaScript 後，就能觀看影片、閱讀史料與進行調查。</noscript>
+        </section>
+        <section id="unit-continue" class="unit-continue" aria-label="下一站" hidden></section>
+      </div>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+    </div>
+  </main>
+  <footer>
+    <span id="footer-course">國中歷史 · 時空旅行</span>
+    <button id="unit-source-button" type="button" class="link-button" data-action="sources" hidden>教材與史料</button>
+  </footer>
+  <dialog id="activity-dialog" class="activity-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="button secondary" data-action="close">返回學習任務</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>
