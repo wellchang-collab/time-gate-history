@@ -348,7 +348,7 @@
     austronesianOcean: ["assets/austronesian-ocean.jpg", "image/jpeg"],
     austronesianMyth: ["assets/austronesian-myth.jpg", "image/jpeg"],
     austronesianName: ["assets/austronesian-name.jpg", "image/jpeg"],
-    tayouanVideo: ["assets/tayouan-opening.mp4?v=20261209-g7ul2vid", "video/mp4"],
+    tayouanVideo: ["assets/tayouan-opening.mp4?v=20261209-endingv2", "video/mp4"],
     tayouanOpening: ["assets/tayouan-opening.jpg", "image/jpeg"],
     tayouanTraders: ["assets/tayouan-traders.jpg", "image/jpeg"],
     tayouanVoc: ["assets/tayouan-voc.jpg", "image/jpeg"],
@@ -374,12 +374,12 @@
     austronesianTranscript: ["assets/austronesian-roots-opening.md", "text/plain;charset=utf-8"],
     tayouanTranscript: ["assets/tayouan-opening.md", "text/plain;charset=utf-8"],
     zeelandiaTranscript: ["assets/zeelandia-opening.md", "text/plain;charset=utf-8"],
-    sinkangVideo: ["assets/sinkang-opening.mp4?v=20261209-g7ul3vid", "video/mp4"],
+    sinkangVideo: ["assets/sinkang-opening.mp4?v=20261209-endingv2", "video/mp4"],
     sinkangOpening: ["assets/sinkang-opening.jpg", "image/jpeg"],
     sinkangMadou: ["assets/sinkang-madou.jpg", "image/jpeg"],
     sinkangWriting: ["assets/sinkang-writing.jpg", "image/jpeg"],
     sinkangSpain: ["assets/sinkang-spain.jpg", "image/jpeg"],
-    middagVideo: ["assets/middag-resistance-opening.mp4?v=20261209-g7ul3vid", "video/mp4"],
+    middagVideo: ["assets/middag-resistance-opening.mp4?v=20261209-endingv2", "video/mp4"],
     middagOpening: ["assets/middag-opening.jpg", "image/jpeg"],
     middagHunting: ["assets/middag-hunting.jpg", "image/jpeg"],
     middagZheng: ["assets/middag-zheng.jpg", "image/jpeg"],
@@ -809,7 +809,7 @@
     const hasNavigationVoice = !film && !poster && window.speechSynthesis && window.SpeechSynthesisUtterance;
     const stillPanel = poster ? '<figure class="opening-film briefing-still"><img src="' +
       escape(mediaURL(poster[0])) + '" alt="' + escape(poster[2]) + '"><figcaption class="film-caption"><span>' +
-      escape(poster[3]) + '</span><a href="' + escape(mediaURL(poster[1])) + '" target="_blank" rel="noopener">開場旁白文字稿</a></figcaption></figure>' : "";
+      escape(poster[3]) + '</span></figcaption></figure>' : "";
     const layoutClass = "opening-layout" + (titleTier === "long" || titleTier === "xlong" ? " opening-layout-wide" : "");
     const opening = film ? '<div class="' + layoutClass + '"><div class="opening-copy">' + copy + '</div>' +
       openingFilm(journey.subtitle, ...film, journey.filmCaption || "情境重建 · 臺灣國語旁白 · 繁中字幕") + '</div>'
@@ -894,8 +894,8 @@
       '<figcaption class="film-caption"><span>' + escape(caption) + '</span>' +
       '<span class="film-caption-tools">' +
       '<button type="button" class="link-button film-expand-link" data-action="expand-film" aria-haspopup="dialog">放大觀看</button>' +
-      '<a href="' + escape(mediaURL(transcript)) + '" target="_blank" rel="noopener">影片文字稿</a></span></figcaption>' +
-      '<p id="film-feedback" class="feedback" role="status" hidden>影片暫時無法播放。可以先讀文字稿，再沿著線索調查。</p></figure>';
+      '</span></figcaption>' +
+      '<p id="film-feedback" class="feedback" role="status" hidden>影片暫時無法播放，請直接沿著線索開始調查。</p></figure>';
   }
 
   function expandFilm() {

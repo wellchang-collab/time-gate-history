@@ -490,7 +490,7 @@ function showFilm() {
     '<source src="' + url + '" type="video/mp4"><track kind="captions" label="繁體中文字幕" srclang="zh-Hant" src="' + mediaPath('captions') + '">' +
     '瀏覽器可用下方連結開啟影片。</video>' +
     '<p class="note">佛羅倫斯的寫實情境重建，附臺灣國語旁白與繁中字幕。 <a href="' + url + '" target="_blank" rel="noopener">開啟影片檔</a></p>' +
-    '<details><summary>讀影片重點</summary><p>1504 年佛羅倫斯，一座大理石雕像穿過街道。你要沿著原始委託、選址意見與最後落點，找出這次搬運的前因與後果。</p><p><a href="' + mediaPath('transcript') + '" target="_blank" rel="noopener">影片文字稿與來源</a></p></details>');
+    '<details><summary>讀影片重點</summary><p>1504 年佛羅倫斯，一座大理石雕像穿過街道。你要沿著原始委託、選址意見與最後落點，找出這次搬運的前因與後果。</p></details>');
   const video = page['overlay-content'].querySelector('video');
   video.play().catch(() => {});
 }
