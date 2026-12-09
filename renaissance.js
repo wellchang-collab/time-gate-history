@@ -875,18 +875,113 @@
       '<button class="button primary" type="submit">提交</button></div></form>' +
       '<section id="journey-reference" class="seal" tabindex="-1"' + (complete ? "" : " hidden") +
       '><h3>參考答案</h3><p>' + escape(journey.report.example) + '</p>' +
-      references(journey.report.sources) + review + '<div class="actions">' + returnButton + "</div></section>";
+      references(journey.report.sources) + review + '<div class="actions">' +
+      button("下載調查報告與參考答案", "download-journey-report") + returnButton +
+      '</div><p class="feedback" id="journey-download-status" aria-live="polite"></p></section>';
+  }
+
+  function nativeFullscreenSupported() {
+    return Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   }
 
   function openingFilm(title, video, poster, transcript, caption, launchLabel = "播放開場影片") {
     return '<figure class="opening-film"><div class="film-screen">' +
-      '<video id="opening-movie" controls playsinline preload="none" aria-label="' + escape(title) + '" poster="' +
+      '<video id="opening-movie" controls playsinline preload="metadata"' +
+      ' aria-label="' + escape(title) + '" data-film-title="' + escape(title) + '" poster="' +
       escape(mediaURL(poster)) + '" src="' + escape(mediaURL(video)) + '"></video>' +
       '<button type="button" class="button primary film-launch" id="film-launch" data-action="play-film">' +
       '<span class="play-icon" aria-hidden="true"></span>' + escape(launchLabel) + '</button></div>' +
       '<figcaption class="film-caption"><span>' + escape(caption) + '</span>' +
-      '<a href="' + escape(mediaURL(transcript)) + '" target="_blank" rel="noopener">影片文字稿</a></figcaption>' +
+      '<span class="film-caption-tools">' +
+      '<button type="button" class="link-button film-expand-link" data-action="expand-film" aria-haspopup="dialog">放大觀看</button>' +
+      '<a href="' + escape(mediaURL(transcript)) + '" target="_blank" rel="noopener">影片文字稿</a></span></figcaption>' +
       '<p id="film-feedback" class="feedback" role="status" hidden>影片暫時無法播放。可以先讀文字稿，再沿著線索調查。</p></figure>';
+  }
+
+  function expandFilm() {
+    const movie = cell("opening-movie");
+    if (!movie) return;
+    const title = movie.dataset.filmTitle || movie.getAttribute("aria-label") || "放大觀看影片";
+    const startTime = Number.isFinite(movie.currentTime) ? movie.currentTime : 0;
+    const wasMuted = movie.muted;
+    const volume = movie.volume;
+    const rate = movie.playbackRate || 1;
+    movie.pause();
+
+    const target = openDialog(title, "film-theater");
+    const theaterVideo = document.createElement("video");
+    theaterVideo.id = "theater-movie";
+    theaterVideo.controls = true;
+    theaterVideo.playsInline = true;
+    theaterVideo.preload = "auto";
+    theaterVideo.setAttribute("aria-label", title);
+    if (movie.poster) theaterVideo.poster = movie.poster;
+    theaterVideo.src = movie.currentSrc || movie.src;
+    theaterVideo.muted = wasMuted;
+    theaterVideo.volume = volume;
+    theaterVideo.playbackRate = rate;
+
+    const tools = document.createElement("div");
+    tools.className = "film-theater-tools";
+    const note = document.createElement("p");
+    note.className = "note";
+    note.id = "theater-feedback";
+    note.textContent = "已開啟放大劇院畫面；按 Esc 或點「返回學習任務」即可回到原處繼續。";
+    tools.append(note);
+
+    if (nativeFullscreenSupported()) {
+      const fsBtn = document.createElement("button");
+      fsBtn.type = "button";
+      fsBtn.className = "button secondary";
+      fsBtn.textContent = "系統全螢幕";
+      fsBtn.addEventListener("click", async () => {
+        try {
+          if (theaterVideo.requestFullscreen) await theaterVideo.requestFullscreen();
+          else if (theaterVideo.webkitRequestFullscreen) theaterVideo.webkitRequestFullscreen();
+          else if (theaterVideo.webkitEnterFullscreen) theaterVideo.webkitEnterFullscreen();
+        } catch {
+          note.textContent = "目前瀏覽器環境不支援系統全螢幕，已以最大劇院畫面顯示。";
+        }
+      });
+      tools.append(fsBtn);
+    }
+
+    target.append(theaterVideo, tools);
+    const launch = cell("film-launch");
+    if (launch) launch.hidden = true;
+
+    const resumePlayback = () => {
+      if (startTime > 0 && Number.isFinite(theaterVideo.duration)) {
+        theaterVideo.currentTime = Math.min(startTime, Math.max(0, theaterVideo.duration - 0.1));
+      }
+      theaterVideo.play().catch(() => {});
+    };
+    if (theaterVideo.readyState >= 1) resumePlayback();
+    else theaterVideo.addEventListener("loadedmetadata", resumePlayback, {once: true});
+  }
+
+  function syncTheaterBack() {
+    const theaterVideo = cell("theater-movie");
+    const movie = cell("opening-movie");
+    if (!theaterVideo) return;
+    const latestTime = Number.isFinite(theaterVideo.currentTime) ? theaterVideo.currentTime : 0;
+    const latestMuted = theaterVideo.muted;
+    const latestVolume = theaterVideo.volume;
+    theaterVideo.pause();
+    if (movie) {
+      movie.muted = latestMuted;
+      movie.volume = latestVolume;
+      const applyTime = () => {
+        if (latestTime > 0 && Number.isFinite(movie.duration)) {
+          movie.currentTime = Math.min(latestTime, Math.max(0, movie.duration - 0.05));
+        }
+      };
+      if (movie.readyState >= 1) applyTime();
+      else {
+        movie.addEventListener("loadedmetadata", applyTime, {once: true});
+        movie.load();
+      }
+    }
   }
 
   function bindFilm(onward) {
@@ -1190,9 +1285,97 @@
       '</div><p class="feedback" id="copy-status" aria-live="polite"></p></form>' +
       '<section class="seal" id="report-reference" tabindex="-1" aria-labelledby="report-reference-title"' +
        (reportSubmitted() ? "" : " hidden") + '><h3 id="report-reference-title">參考答案</h3>' +
-       modelAnswers + '<div class="actions"><div id="report-return">' + returnButton + '</div>' +
+       modelAnswers + '<div class="actions">' +
+       button("下載調查報告與參考答案", "download-renaissance-report") +
+       '<div id="report-return">' + returnButton + '</div>' +
        '<button type="button" id="report-missing" class="button secondary" data-action="escape-task" hidden>前往待完成的任務</button>' +
-       "</div></section>";
+       '</div><p class="feedback" id="report-download-status" aria-live="polite"></p></section>';
+  }
+
+  function safeFileName(text) {
+    return String(text || "調查報告").replace(/[\\/:*?"<>|\r\n]+/g, "_").replace(/\s+/g, "").slice(0, 60) || "調查報告";
+  }
+
+  function formatDownloadStamp() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " +
+      pad(now.getHours()) + ":" + pad(now.getMinutes());
+  }
+
+  function downloadTextFile(filename, content) {
+    const blob = new Blob(["\uFEFF" + content], {type: "text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function downloadJourneyReport() {
+    const journey = currentJourney();
+    if (!journey) return;
+    const answerBox = cell("journey-answer");
+    const userText = (answerBox ? answerBox.value : save.journeyDrafts[journey.event] || "").trim() || "（尚未填寫）";
+    const lines = [
+      "開局就穿越｜調查報告與參考答案",
+      "主題：" + journey.title + (journey.subtitle && journey.subtitle !== journey.title ? "｜" + journey.subtitle : ""),
+      "下載時間：" + formatDownloadStamp(),
+      "",
+      "【調查題目】",
+      journey.report.prompt,
+      "",
+      "【我的調查結論】",
+      userText,
+      "",
+      "【參考答案】",
+      journey.report.example
+    ];
+    if (journey.event === "encyclopedie") {
+      lines.push("", "【從歐洲變革看到世界】");
+      course.journeys.filter(part => ["luther", "galileo", "encyclopedie"].includes(part.event)).forEach((part, index) => {
+        lines.push((index + 1) + ". " + part.title + "｜" + part.method + "\n" + part.insight);
+      });
+      lines.push("", "書籍、研究與制度觀念經由翻譯、出版、貿易和跨洋交流流傳。歐洲國家也透過殖民與奴役擴張權力。海地革命與《世界人權宣言》讓我們看見，世界各地的人如何反抗壓迫、協商權利，並重新界定自由和平等。");
+    } else if (journey.insight) {
+      lines.push("", "【重點整理】", journey.insight);
+    }
+    const filename = "調查報告_" + safeFileName(journey.title) + ".txt";
+    downloadTextFile(filename, lines.join("\n"));
+    if (cell("journey-download-status")) {
+      cell("journey-download-status").textContent = "已下載「" + filename + "」（含自行輸入的調查報告與參考答案，已省略附上的連結）。";
+    }
+  }
+
+  function downloadRenaissanceReport() {
+    const lines = [
+      "開局就穿越｜文藝復興調查報告與參考答案",
+      "下載時間：" + formatDownloadStamp(),
+      ""
+    ];
+    course.report.forEach(([key, label], index) => {
+      const box = cell("report-" + key);
+      const userText = (box ? box.value : save.report[key] || "").trim() || "（尚未填寫）";
+      const answer = course.reportExamples[key];
+      lines.push((index + 1) + ". " + label);
+      lines.push("【我的調查報告】");
+      lines.push(userText);
+      lines.push("");
+      lines.push("【參考答案】" + (answer.title && answer.title !== label ? "（" + answer.title + "）" : ""));
+      lines.push(answer.text);
+      if (answer.review) lines.push(answer.review);
+      lines.push("");
+      lines.push("----------------------------------------");
+      lines.push("");
+    });
+    const filename = "調查報告_文藝復興.txt";
+    downloadTextFile(filename, lines.join("\n").trimEnd() + "\n");
+    if (cell("report-download-status")) {
+      cell("report-download-status").textContent = "已下載「" + filename + "」（含自行輸入的調查報告與參考答案，已省略附上的連結）。";
+    }
   }
 
   async function copyReport() {
@@ -1310,6 +1493,9 @@
       });
       return;
     }
+    if (action === "expand-film") return expandFilm();
+    if (action === "download-journey-report") return downloadJourneyReport();
+    if (action === "download-renaissance-report") return downloadRenaissanceReport();
     if (action === "david-view") {
       const perspective = course.davidViews.find(item => item.id === value);
       for (const choice of page.querySelectorAll('[data-action="david-view"]')) {
@@ -1425,7 +1611,13 @@
     reference.hidden = false;
     reference.focus();
   });
-  dialog.addEventListener("close", () => dialogBody.replaceChildren());
+  dialog.addEventListener("close", () => {
+    syncTheaterBack();
+    dialogBody.replaceChildren();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
   century.innerHTML = groups.map(group => option(group[0], group[1], group[0] === "15")).join("");
   century.addEventListener("change", placeChoices);
   cell("travel-form").addEventListener("submit", event => {
