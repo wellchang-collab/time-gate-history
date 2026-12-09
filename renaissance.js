@@ -384,7 +384,7 @@
     middagHunting: ["assets/middag-hunting.jpg", "image/jpeg"],
     middagZheng: ["assets/middag-zheng.jpg", "image/jpeg"],
     middagBoundary: ["assets/middag-boundary.jpg", "image/jpeg"],
-    qingprefVideo: ["assets/qing-prefecture-opening.mp4?v=20261209-g7ul4vid", "video/mp4"],
+    qingprefVideo: ["assets/qing-prefecture-opening.mp4?v=20261209-g7ul4fix1", "video/mp4"],
     qingprefOpening: ["assets/qingpref-opening.jpg", "image/jpeg"],
     qingprefPolicy: ["assets/qingpref-policy.jpg", "image/jpeg"],
     qingprefBorder: ["assets/qingpref-border.jpg", "image/jpeg"],
