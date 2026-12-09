@@ -108,7 +108,7 @@ window.renaissanceCourse = {
     }
   },
   sources: {
-    scope: ["康軒版九上公開課程對照目錄", "https://www.ehanlin.com.tw/products/course/list.html?salesPlan=y105_g9_s1_so_et&version=%E5%BA%B7%E8%BB%92"],
+    scope: ["九上公開課程對照目錄", "https://www.ehanlin.com.tw/products/course/list.html?salesPlan=y105_g9_s1_so_et&version=%E5%BA%B7%E8%BB%92"],
     met: ["大都會藝術博物館｜佛羅倫斯與義大利中部，1400–1600", "https://www.metmuseum.org/zh/toah/ht/08/eustc"],
     doors: ["佛羅倫斯大教堂工程處｜洗禮堂北門館藏與競賽", "https://catalogo.duomo.firenze.it/operedarte/3618"],
     byzantium: ["大都會藝術博物館｜巴爾幹與拜占庭學者交流年表", "https://artistproject.metmuseum.org/toah/ht/08/eusb.html"],

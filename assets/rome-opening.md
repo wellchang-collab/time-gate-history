@@ -20,7 +20,7 @@
 
 ## 史料與參考來源（查核日期 2026-12-02）
 
-- 康軒 115 學年度國中歷史 3 上課本第 2 課〈古希臘與古羅馬的政治及文化〉（頁 103–106）
+- 115 學年度國中歷史 3 上課本第 2 課〈古希臘與古羅馬的政治及文化〉（頁 103–106）
 - [耶魯法學院阿瓦隆計畫｜羅馬《十二表法》英譯](https://avalon.law.yale.edu/ancient/twelve_tables.asp)
 - [大英百科全書｜羅馬共和、帝國與羅馬和平](https://www.britannica.com/place/ancient-Rome)
 - [聯合國教科文組織世界遺產中心｜羅馬歷史中心與競技場](https://whc.unesco.org/en/list/91/)

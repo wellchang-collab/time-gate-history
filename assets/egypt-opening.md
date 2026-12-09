@@ -20,7 +20,7 @@
 
 ## 史料與參考來源（查核日期 2026-12-02）
 
-- 康軒 115 學年度國中歷史 3 上課本第 1 課〈西亞與非洲的古代文明〉（頁 94–97）
+- 115 學年度國中歷史 3 上課本第 1 課〈西亞與非洲的古代文明〉（頁 94–97）
 - [聯合國教科文組織世界遺產中心｜孟斐斯與吉薩金字塔墓地](https://whc.unesco.org/en/list/86/)
 - [大英博物館｜《胡內費爾死者之書》（約西元前 1275 年，EA9901）](https://www.britishmuseum.org/collection/object/Y_EA9901-3)
 - [大英博物館｜《羅塞塔石碑》（EA24）](https://www.britishmuseum.org/collection/object/Y_EA24)

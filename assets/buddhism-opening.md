@@ -20,7 +20,7 @@
 
 ## 史料與參考來源（查核日期 2026-12-02）
 
-- 康軒 115 學年度國中歷史 3 上課本第 3 課〈普世宗教的起源與發展〉（頁 108–111）
+- 115 學年度國中歷史 3 上課本第 3 課〈普世宗教的起源與發展〉（頁 108–111）
 - [大都會藝術博物館｜印度佛教藝術與阿育王時期](https://www.metmuseum.org/toah/hd/budd/hd_budd.htm)
 - [聯合國教科文組織世界遺產中心｜古奈良歷史遺跡（東大寺）](https://whc.unesco.org/en/list/870/)
 - [維基共享資源｜鹿野苑阿育王石柱獅頭像（CC BY 2.0）](https://commons.wikimedia.org/wiki/File:Lion_capital_of_Ashoka,_Sarnath.jpg)

@@ -155,7 +155,7 @@
     const term = termById.get(screen.term) || book.terms[0];
     const items = events.filter(item => item.term === term.id);
     hub.dataset.region = term.id.startsWith("7") ? "taiwan" : term.id.startsWith("8") ? "east-asia" : "europe-americas";
-    hub.innerHTML = tabs() + '<h1 tabindex="-1">教材關卡</h1><p class="tunnel-status">康軒國中歷史｜113–115 學年度</p>' +
+    hub.innerHTML = tabs() + '<h1 tabindex="-1">教材關卡</h1><p class="tunnel-status">國中歷史｜113–115 學年度</p>' +
       '<div class="term-switch" aria-label="選擇學期">' + book.terms.map(entry =>
         '<button type="button" data-hub-action="term" data-hub-value="' + entry.id + '"' +
         (entry === term ? ' aria-current="true"' : "") + '>' + entry.label + '</button>').join("") + '</div>' +

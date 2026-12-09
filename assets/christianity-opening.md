@@ -20,7 +20,7 @@
 
 ## 史料與參考來源（查核日期 2026-12-02）
 
-- 康軒 115 學年度國中歷史 3 上課本第 3 課〈普世宗教的起源與發展〉（頁 112–115、119–121）
+- 115 學年度國中歷史 3 上課本第 3 課〈普世宗教的起源與發展〉（頁 112–115、119–121）
 - [福特漢姆大學中世紀史料庫｜西元 313 年〈米蘭敕令〉節錄](https://sourcebooks.fordham.edu/source/edict-milan.asp)
 - [福特漢姆大學中世紀史料庫｜1076 年教宗額我略七世革除亨利四世教籍文獻](https://sourcebooks.fordham.edu/source/g7-ban1.asp)
 - [大都會藝術博物館｜拜占庭藝術與聖索菲亞大教堂](https://www.metmuseum.org/toah/hd/byza/hd_byza.htm)

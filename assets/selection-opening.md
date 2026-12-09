@@ -20,7 +20,7 @@
 
 ## 史料與參考來源（查核日期 2026-12-03）
 
-- 康軒 114 學年度國中歷史 2 上課本第 1 課〈商周至隋唐的國家與社會〉（頁 80–83）
+- 114 學年度國中歷史 2 上課本第 1 課〈商周至隋唐的國家與社會〉（頁 80–83）
 - [大都會藝術博物館｜漢代儒學與官僚體系](https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d)
 - [大都會藝術博物館｜隋唐帝國與科舉文化](https://www.metmuseum.org/essays/tang-dynasty-618-907)
 - [國立故宮博物院 Open Data｜明・仇英《觀榜圖》](https://theme.npm.edu.tw/opendata/)

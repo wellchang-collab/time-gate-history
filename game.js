@@ -2,7 +2,7 @@
 
 const sources = {
   curriculum: ['國家教育研究院｜社會領域課綱', 'https://stv.naer.edu.tw/data/course_outline/pta_18535_6408773_60398.pdf'],
-  textbook: ['康軒版九上課程目錄｜4-1 文藝復興', 'https://www.ehanlin.com.tw/products/course/list.html?salesPlan=y105_g9_s1_so_et&version=%E5%BA%B7%E8%BB%92'],
+  textbook: ['九上課程目錄｜4-1 文藝復興', 'https://www.ehanlin.com.tw/products/course/list.html?salesPlan=y105_g9_s1_so_et&version=%E5%BA%B7%E8%BB%92'],
   commission: ['佛羅倫斯大教堂工程處｜委託與大理石', 'https://duomo.firenze.it/it/opera-magazine/post/4456/a-giant-on-the-move-michelangelo-s-david-part-1'],
   move: ['佛羅倫斯大教堂工程處｜1504 年搬運路線', 'https://duomo.firenze.it/en/opera-magazine/post/4458/a-giant-on-the-move-michelangelo-s-david-part-2'],
   council: ['哥倫比亞大學史料選讀｜1504 年會議紀錄與搬運日記', 'https://projects.mcah.columbia.edu/arthumanities/pdfs/arthum_michel_reader.pdf'],
@@ -508,7 +508,7 @@ function showJournal() {
 
 function showSources() {
   openOverlay('史料與教學',
-    '<section><h3>教材與任務</h3><p>依公開目錄對應康軒 115 學年九上歷史第 4 課〈近代歐洲與多元世界〉的 4-1〈文藝復興〉，課綱學習內容為歷 Oa-Ⅳ-1。用會議紀錄、作品與展示地點作因果分析，對應歷 1b-Ⅳ-2。</p>' +
+    '<section><h3>教材與任務</h3><p>依公開目錄對應115 學年九上歷史第 4 課〈近代歐洲與多元世界〉的 4-1〈文藝復興〉，課綱學習內容為歷 Oa-Ⅳ-1。用會議紀錄、作品與展示地點作因果分析，對應歷 1b-Ⅳ-2。</p>' +
     linkedList(['textbook', 'curriculum']) + '</section>' +
     '<section><h3>史料查核</h3><p>關卡對話與動畫是情境重建，證據卡是館藏及史料的中文摘要。查核日期為 2026 年 11 月 16 日。</p>' +
     linkedList(['commission', 'guild', 'move', 'council', 'calendar', 'artwork', 'body', 'context', 'conservation', 'replica', 'expert']) + '</section>' +
