@@ -142,7 +142,7 @@
 .case-result > p { color: #e9f0fa; }
 .navigator { margin-top: 16px; }
 .navigator h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 1.13rem; }
-.jump-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.jump-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
 .jump-card {
   display: grid;
   gap: 4px;

@@ -817,11 +817,12 @@
       openingFilm(journey.subtitle, ...film, journey.filmCaption || "情境重建 · 臺灣國語旁白 · 繁中字幕") + '</div>'
       : poster ? '<div class="' + layoutClass + '"><div class="opening-copy">' + copy + '</div>' + stillPanel + '</div>' : copy;
     page.innerHTML = '<section class="journey-briefing">' + opening +
+      '<div class="journey-footer">' +
       '<div class="journey-bridge"><p class="caption">' + escape(journey.kicker || journey.briefingLabel || ("近代歐洲的變革 · 第 " + chapter + " 關")) + '</p><h2>' +
       escape(journey.method) + '</h2><p>' + escape(journey.bridge) + '</p></div>' +
-      '<div class="actions">' + button("開始調查", "go", journey.steps[0].id, {className: "button primary"}) +
+      '<div class="journey-cta"><div class="actions">' + button("開始調查", "go", journey.steps[0].id, {className: "button primary"}) +
       (hasNavigationVoice ? button("播放導航語音", "journey-voice") : "") +
-      '</div><p id="journey-voice-status" class="note" role="status">' + escape(journey.cue) + "</p></section>";
+      '</div><p id="journey-voice-status" class="note" role="status">' + escape(journey.cue) + "</p></div></div></section>";
     if (film) bindFilm(page.querySelector(".actions button"));
   }
 

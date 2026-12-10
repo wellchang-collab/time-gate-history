@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
 .skip-link:focus { transform: translateY(0); }
 
 .site-header { background: #141918; border-bottom: 1px solid var(--line); }
-.header-inner, .game, body > footer { width: min(1392px, 100%); margin-inline: auto; padding-inline: clamp(16px, 4vw, 54px); }
+.header-inner, .game, body > footer { width: min(1440px, 100%); margin-inline: auto; padding-inline: clamp(14px, 2.2vw, 32px); }
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; }
 .brand { min-height: 44px; display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 1.08rem; font-weight: 700; border: none; background: none; padding: 0; white-space: nowrap; }
 .brand-course { margin-inline-start: 12px; border-inline-start: 1px solid var(--line); padding-inline-start: 12px; color: var(--muted); font-size: .84rem; font-weight: 400; }
@@ -253,8 +253,8 @@ body > footer { color: var(--faint); font-size: .86rem; min-height: 65px; displa
 }
 .creator-watermark {
   position: fixed;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(10px, env(safe-area-inset-bottom));
+  right: max(calc((100vw - min(1440px, 100vw)) / 2 + clamp(14px, 2.2vw, 32px) + 22px), env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 40;
   pointer-events: none;
   user-select: none;
