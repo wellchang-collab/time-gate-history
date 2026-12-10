@@ -704,3 +704,35 @@ body > footer { min-height: 59px; color: var(--muted); font-size: .85rem; displa
 .journey-review ol { display: grid; gap: 8px; margin-block: 6px 12px; padding-inline-start: 24px; }
 .journey-review .note { margin-bottom: 9px; }
 .route-stop:disabled { opacity: .48; cursor: default; }
+.creator-watermark {
+  position: fixed;
+  right: max(calc((100vw - min(1060px, calc(100vw - 2 * clamp(15px, 4vw, 55px)))) / 2 + 22px), env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 202, 145, .26);
+  background: rgba(16, 22, 19, .48);
+  color: rgba(250, 242, 227, .66);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(2px);
+}
+.at-game-intro .creator-watermark {
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+@media (max-width: 560px) {
+  .creator-watermark {
+    right: max(22px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: .75rem;
+    padding: 2px 8px;
+  }
+}
