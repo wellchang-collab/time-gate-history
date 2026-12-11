@@ -416,6 +416,8 @@
     waterwaysCanal: ["assets/waterways-canal.jpg", "image/jpeg"],
     waterwaysHangjiao: ["assets/waterways-hangjiao.jpg", "image/jpeg"],
     waterwaysPorts: ["assets/waterways-ports.jpg", "image/jpeg"],
+    teaportVideo: ["assets/tea-port-opening.mp4?v=20261211-g7ul5tp", "video/mp4"],
+    teaportPoster: ["assets/tea-port-poster.jpg", "image/jpeg"],
     teaportOpening: ["assets/teaport-opening.jpg", "image/jpeg"],
     teaportPorts: ["assets/teaport-ports.jpg", "image/jpeg"],
     teaportExports: ["assets/teaport-exports.jpg", "image/jpeg"],
