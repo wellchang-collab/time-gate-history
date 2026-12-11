@@ -410,6 +410,8 @@
     middagTranscript: ["assets/middag-resistance-opening.md", "text/plain;charset=utf-8"],
     qingprefTranscript: ["assets/qing-prefecture-opening.md", "text/plain;charset=utf-8"],
     qingrefTranscript: ["assets/qing-reform-1874-opening.md", "text/plain;charset=utf-8"],
+    waterwaysVideo: ["assets/qing-waterways-opening.mp4?v=20261211-g7ul5vid", "video/mp4"],
+    waterwaysPoster: ["assets/qing-waterways-poster.jpg", "image/jpeg"],
     waterwaysOpening: ["assets/waterways-opening.jpg", "image/jpeg"],
     waterwaysCanal: ["assets/waterways-canal.jpg", "image/jpeg"],
     waterwaysHangjiao: ["assets/waterways-hangjiao.jpg", "image/jpeg"],
