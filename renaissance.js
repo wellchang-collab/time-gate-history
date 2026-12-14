@@ -422,6 +422,8 @@
     teaportPorts: ["assets/teaport-ports.jpg", "image/jpeg"],
     teaportExports: ["assets/teaport-exports.jpg", "image/jpeg"],
     teaportLichunsheng: ["assets/teaport-lichunsheng.jpg", "image/jpeg"],
+    longshanVideo: ["assets/longshan-opening.mp4?v=20261214-g7ul6ls", "video/mp4"],
+    longshanPoster: ["assets/longshan-poster.jpg", "image/jpeg"],
     longshanOpening: ["assets/longshan-opening.jpg", "image/jpeg"],
     longshanConflict: ["assets/longshan-conflict.jpg", "image/jpeg"],
     longshanLocalize: ["assets/longshan-localize.jpg", "image/jpeg"],
