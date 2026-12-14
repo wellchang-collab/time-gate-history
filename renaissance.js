@@ -428,6 +428,8 @@
     longshanConflict: ["assets/longshan-conflict.jpg", "image/jpeg"],
     longshanLocalize: ["assets/longshan-localize.jpg", "image/jpeg"],
     longshanMissionary: ["assets/longshan-missionary.jpg", "image/jpeg"],
+    qingindigVideo: ["assets/qing-indigenous-change-opening.mp4?v=20261214-g7ul6qi", "video/mp4"],
+    qingindigPoster: ["assets/qing-indigenous-change-poster.jpg", "image/jpeg"],
     qingindigOpening: ["assets/qingindig-opening.jpg", "image/jpeg"],
     qingindigPingpu: ["assets/qingindig-pingpu.jpg", "image/jpeg"],
     qingindigCepo: ["assets/qingindig-cepo.jpg", "image/jpeg"],
