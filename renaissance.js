@@ -450,6 +450,8 @@
     teaportTranscript: ["assets/tea-port-opening.md", "text/plain;charset=utf-8"],
     longshanTranscript: ["assets/longshan-opening.md", "text/plain;charset=utf-8"],
     qingindigTranscript: ["assets/qing-indigenous-change-opening.md", "text/plain;charset=utf-8"],
+    tw95Video: ["assets/taiwan-1895-opening.mp4?v=20261214-g7dl1tw95", "video/mp4"],
+    tw95Poster: ["assets/taiwan-1895-poster.jpg", "image/jpeg"],
     tw95Opening: ["assets/tw95-opening.jpg", "image/jpeg"],
     tw95Republic: ["assets/tw95-republic.jpg", "image/jpeg"],
     tw95Control: ["assets/tw95-control.jpg", "image/jpeg"],
