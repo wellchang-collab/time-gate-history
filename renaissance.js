@@ -462,6 +462,8 @@
     wushePolicy: ["assets/wushe-policy.jpg", "image/jpeg"],
     wusheUprising: ["assets/wushe-uprising.jpg", "image/jpeg"],
     wusheMedia: ["assets/wushe-media.jpg", "image/jpeg"],
+    rail08Video: ["assets/rail-1908-opening.mp4?v=20261216-g7dl2rail", "video/mp4"],
+    rail08Poster: ["assets/rail-1908-poster.jpg", "image/jpeg"],
     rail08Opening: ["assets/rail08-opening.jpg", "image/jpeg"],
     rail08Survey: ["assets/rail08-survey.jpg", "image/jpeg"],
     rail08Trunk: ["assets/rail08-trunk.jpg", "image/jpeg"],
