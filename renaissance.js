@@ -456,7 +456,7 @@
     tw95Republic: ["assets/tw95-republic.jpg", "image/jpeg"],
     tw95Control: ["assets/tw95-control.jpg", "image/jpeg"],
     tw95Stages: ["assets/tw95-stages.jpg", "image/jpeg"],
-    wusheVideo: ["assets/wushe-1930-opening.mp4?v=20261216-g7dl1ws", "video/mp4"],
+    wusheVideo: ["assets/wushe-1930-opening.mp4?v=20261216-g7dl1ws2", "video/mp4"],
     wushePoster: ["assets/wushe-1930-poster.jpg", "image/jpeg"],
     wusheOpening: ["assets/wushe-opening.jpg", "image/jpeg"],
     wushePolicy: ["assets/wushe-policy.jpg", "image/jpeg"],
