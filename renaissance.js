@@ -468,6 +468,8 @@
     rail08Survey: ["assets/rail08-survey.jpg", "image/jpeg"],
     rail08Trunk: ["assets/rail08-trunk.jpg", "image/jpeg"],
     rail08Branches: ["assets/rail08-branches.jpg", "image/jpeg"],
+    jiananVideo: ["assets/jianan-industry-opening.mp4?v=20261217-g7dl2jn", "video/mp4"],
+    jiananPoster: ["assets/jianan-industry-poster.jpg", "image/jpeg"],
     jiananOpening: ["assets/jianan-opening.jpg", "image/jpeg"],
     jiananSugar: ["assets/jianan-sugar.jpg", "image/jpeg"],
     jiananRice: ["assets/jianan-rice.jpg", "image/jpeg"],
