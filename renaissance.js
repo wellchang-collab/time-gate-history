@@ -474,6 +474,8 @@
     jiananSugar: ["assets/jianan-sugar.jpg", "image/jpeg"],
     jiananRice: ["assets/jianan-rice.jpg", "image/jpeg"],
     jiananPower: ["assets/jianan-power.jpg", "image/jpeg"],
+    cultassocVideo: ["assets/culture-association-opening.mp4?v=20261219-g7dl3ca", "video/mp4"],
+    cultassocPoster: ["assets/culture-association-poster.jpg", "image/jpeg"],
     cultassocOpening: ["assets/cultassoc-opening.jpg", "image/jpeg"],
     cultassocEdu: ["assets/cultassoc-edu.jpg", "image/jpeg"],
     cultassocMovement: ["assets/cultassoc-movement.jpg", "image/jpeg"],
