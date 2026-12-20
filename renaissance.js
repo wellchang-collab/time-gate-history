@@ -480,6 +480,8 @@
     cultassocEdu: ["assets/cultassoc-edu.jpg", "image/jpeg"],
     cultassocMovement: ["assets/cultassoc-movement.jpg", "image/jpeg"],
     cultassocPress: ["assets/cultassoc-press.jpg", "image/jpeg"],
+    modlifeVideo: ["assets/modern-life-1930s-opening.mp4?v=20261220-g7dl3ml", "video/mp4"],
+    modlifePoster: ["assets/modern-life-1930s-poster.jpg", "image/jpeg"],
     modlifeOpening: ["assets/modlife-opening.jpg", "image/jpeg"],
     modlifeCustoms: ["assets/modlife-customs.jpg", "image/jpeg"],
     modlifeHygiene: ["assets/modlife-hygiene.jpg", "image/jpeg"],
