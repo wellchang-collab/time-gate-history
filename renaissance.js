@@ -510,6 +510,8 @@
     jiananTranscript: ["assets/jianan-industry-opening.md", "text/plain;charset=utf-8"],
     cultassocTranscript: ["assets/culture-association-opening.md", "text/plain;charset=utf-8"],
     modlifeTranscript: ["assets/modern-life-1930s-opening.md", "text/plain;charset=utf-8"],
+    feb28Video: ["assets/february-28-opening.mp4?v=20261221-g7dl4f28", "video/mp4"],
+    feb28Poster: ["assets/february-28-poster.jpg", "image/jpeg"],
     feb28Opening: ["assets/feb28-opening.jpg", "image/jpeg"],
     feb28Bg: ["assets/feb28-bg.jpg", "image/jpeg"],
     feb28Event: ["assets/feb28-event.jpg", "image/jpeg"],
