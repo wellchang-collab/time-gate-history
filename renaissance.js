@@ -516,6 +516,8 @@
     feb28Bg: ["assets/feb28-bg.jpg", "image/jpeg"],
     feb28Event: ["assets/feb28-event.jpg", "image/jpeg"],
     feb28Heal: ["assets/feb28-heal.jpg", "image/jpeg"],
+    martialVideo: ["assets/taiwan-martial-law-opening.mp4?v=20261222-g7dl4ml", "video/mp4"],
+    martialPoster: ["assets/taiwan-martial-law-poster.jpg", "image/jpeg"],
     martialOpening: ["assets/martial-opening.jpg", "image/jpeg"],
     martialLaw: ["assets/martial-law.jpg", "image/jpeg"],
     martialTerror: ["assets/martial-terror.jpg", "image/jpeg"],
