@@ -522,6 +522,8 @@
     martialLaw: ["assets/martial-law.jpg", "image/jpeg"],
     martialTerror: ["assets/martial-terror.jpg", "image/jpeg"],
     martialLosin: ["assets/martial-losin.jpg", "image/jpeg"],
+    democVideo: ["assets/first-presidential-election-opening.mp4?v=20261223-g7dl4dm", "video/mp4"],
+    democPoster: ["assets/first-presidential-election-poster.jpg?v=20261223-g7dl4dm", "image/jpeg"],
     democOpening: ["assets/democ-opening.jpg", "image/jpeg"],
     democPioneer: ["assets/democ-pioneer.jpg", "image/jpeg"],
     democLift: ["assets/democ-lift.jpg", "image/jpeg"],
