@@ -528,6 +528,8 @@
     democPioneer: ["assets/democ-pioneer.jpg", "image/jpeg"],
     democLift: ["assets/democ-lift.jpg", "image/jpeg"],
     democVote: ["assets/democ-vote.jpg", "image/jpeg"],
+    cstraitVideo: ["assets/cross-strait-1987-opening.mp4?v=20261224-g7dl5cs", "video/mp4"],
+    cstraitPoster: ["assets/cross-strait-1987-poster.jpg?v=20261224-g7dl5cs", "image/jpeg"],
     cstraitOpening: ["assets/cstrait-opening.jpg", "image/jpeg"],
     cstraitWar: ["assets/cstrait-war.jpg", "image/jpeg"],
     cstraitPol: ["assets/cstrait-pol.jpg", "image/jpeg"],
