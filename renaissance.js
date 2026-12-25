@@ -534,6 +534,8 @@
     cstraitWar: ["assets/cstrait-war.jpg", "image/jpeg"],
     cstraitPol: ["assets/cstrait-pol.jpg", "image/jpeg"],
     cstraitExchange: ["assets/cstrait-exchange.jpg", "image/jpeg"],
+    diplomVideo: ["assets/taiwan-diplomacy-opening.mp4?v=20261225-g7dl5dp", "video/mp4"],
+    diplomPoster: ["assets/taiwan-diplomacy-poster.jpg?v=20261225-g7dl5dp", "image/jpeg"],
     diplomOpening: ["assets/diplom-opening.jpg", "image/jpeg"],
     diplomUsaid: ["assets/diplom-usaid.jpg", "image/jpeg"],
     diplom1971: ["assets/diplom-1971.jpg", "image/jpeg"],
