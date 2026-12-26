@@ -540,6 +540,8 @@
     diplomUsaid: ["assets/diplom-usaid.jpg", "image/jpeg"],
     diplom1971: ["assets/diplom-1971.jpg", "image/jpeg"],
     diplomPragmatic: ["assets/diplom-pragmatic.jpg", "image/jpeg"],
+    expzoneVideo: ["assets/export-zone-opening.mp4?v=20261226-g7dl6ez", "video/mp4"],
+    expzonePoster: ["assets/export-zone-poster.jpg?v=20261226-g7dl6ez", "image/jpeg"],
     expzoneOpening: ["assets/expzone-opening.jpg", "image/jpeg"],
     expzoneReform: ["assets/expzone-reform.jpg", "image/jpeg"],
     expzoneBoom: ["assets/expzone-boom.jpg", "image/jpeg"],
