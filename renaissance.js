@@ -546,6 +546,8 @@
     expzoneReform: ["assets/expzone-reform.jpg", "image/jpeg"],
     expzoneBoom: ["assets/expzone-boom.jpg", "image/jpeg"],
     expzoneTech: ["assets/expzone-tech.jpg", "image/jpeg"],
+    multicultVideo: ["assets/taiwan-multiculture-opening.mp4?v=20261227-g7dl6mc", "video/mp4"],
+    multicultPoster: ["assets/taiwan-multiculture-poster.jpg?v=20261227-g7dl6mc", "image/jpeg"],
     multicultOpening: ["assets/multicult-opening.jpg", "image/jpeg"],
     multicultSocial: ["assets/multicult-social.jpg", "image/jpeg"],
     multicultCulture: ["assets/multicult-culture.jpg", "image/jpeg"],
