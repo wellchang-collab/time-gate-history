@@ -139,6 +139,8 @@
     qinOracleBone: ["assets/qin-oracle-bone.webp", "image/webp"],
     qinTerracotta: ["assets/qin-terracotta.webp", "image/webp"],
     qinBanliang: ["assets/qin-banliang.webp", "image/webp"],
+    selectionVideo: ["assets/selection-system-opening.mp4?v=20261229-g8ul1sel", "video/mp4"],
+    selectionPoster: ["assets/selection-system-poster.jpg?v=20261229-g8ul1sel", "image/jpeg"],
     selectionOpening: ["assets/selection-opening.jpg", "image/jpeg"],
     selectionTranscript: ["assets/selection-opening.md", "text/plain;charset=utf-8"],
     selectionHan: ["assets/selection-han.jpg", "image/jpeg"],
