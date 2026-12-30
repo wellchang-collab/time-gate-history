@@ -149,6 +149,8 @@
     selectionGuozijian: ["assets/selection-guozijian.webp", "image/webp"],
     selectionGaoyi: ["assets/selection-gaoyi.webp", "image/webp"],
     selectionGuanbang: ["assets/selection-guanbang.webp", "image/webp"],
+    longmenVideo: ["assets/longmen-opening.mp4?v=20261230-g8ul2lon", "video/mp4"],
+    longmenPoster: ["assets/longmen-poster.jpg?v=20261230-g8ul2lon", "image/jpeg"],
     longmenOpening: ["assets/longmen-opening.jpg", "image/jpeg"],
     longmenTranscript: ["assets/longmen-opening.md", "text/plain;charset=utf-8"],
     longmenSilkroad: ["assets/longmen-silkroad.jpg", "image/jpeg"],
