@@ -159,6 +159,8 @@
     g8l2Mogao: ["assets/g8l2-mogao.webp", "image/webp"],
     g8l2Longmen: ["assets/g8l2-longmen.webp", "image/webp"],
     g8l2SpringOuting: ["assets/g8l2-spring-outing.webp", "image/webp"],
+    taikaVideo: ["assets/taika-opening.mp4?v=20261231-g8ul2tai", "video/mp4"],
+    taikaPoster: ["assets/taika-poster.jpg?v=20261231-g8ul2tai", "image/jpeg"],
     taikaOpening: ["assets/taika-opening.jpg", "image/jpeg"],
     taikaTranscript: ["assets/taika-opening.md", "text/plain;charset=utf-8"],
     taikaWest: ["assets/taika-west.jpg", "image/jpeg"],
