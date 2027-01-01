@@ -169,6 +169,8 @@
     g8l2Libintu: ["assets/g8l2-libintu.webp", "image/webp"],
     g8l2Toshodaiji: ["assets/g8l2-toshodaiji.webp", "image/webp"],
     g8l2Dayanta: ["assets/g8l2-dayanta.webp", "image/webp"],
+    mongolVideo: ["assets/mongol-opening.mp4?v=20270101-g8ul3mon", "video/mp4"],
+    mongolPoster: ["assets/mongol-poster.jpg?v=20270101-g8ul3mon", "image/jpeg"],
     mongolOpening: ["assets/mongol-opening.jpg", "image/jpeg"],
     mongolTranscript: ["assets/mongol-opening.md", "text/plain;charset=utf-8"],
     mongolLiaoSong: ["assets/mongol-liao-song.jpg", "image/jpeg"],
