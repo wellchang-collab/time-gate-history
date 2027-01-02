@@ -179,6 +179,8 @@
     g8l3Khitan: ["assets/g8l3-khitan.webp", "image/webp"],
     g8l3Genghis: ["assets/g8l3-genghis.webp", "image/webp"],
     g8l3Kublai: ["assets/g8l3-kublai.webp", "image/webp"],
+    quanzhouVideo: ["assets/quanzhou-opening.mp4?v=20270102-g8ul3qzh", "video/mp4"],
+    quanzhouPoster: ["assets/quanzhou-poster.jpg?v=20270102-g8ul3qzh", "image/jpeg"],
     quanzhouOpening: ["assets/quanzhou-opening.jpg", "image/jpeg"],
     quanzhouTranscript: ["assets/quanzhou-opening.md", "text/plain;charset=utf-8"],
     quanzhouCity: ["assets/quanzhou-city.jpg", "image/jpeg"],
